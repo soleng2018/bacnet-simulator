@@ -104,6 +104,7 @@ uv build
 | Guide | Find out how to… |
 |---|---|
 | [Getting started](docs/getting-started.md) | Install, explore, upgrade and back up |
+| [HVAC lab with macvlan](hvac-lab/README.md) | Run each device in its own container with its own LAN address |
 | [Configuration](docs/configuration.md) | Configure LAN discovery, Docker, authentication and storage |
 | [Devices](docs/devices.md) / [Scenarios](docs/scenarios.md) | Customize points and run simulations |
 | [REST API](docs/api.md) / [Webhooks](docs/webhooks.md) | Integrate clients and event receivers |
