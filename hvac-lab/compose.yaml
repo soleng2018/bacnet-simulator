@@ -1,0 +1,246 @@
+services:
+  ahu-01:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-ahu-01
+    hostname: JCI-AHU-01
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: &id001
+    - python
+    - -m
+    - bacnet_lab
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: JCI-AHU-01
+      DHCP_VENDOR_CLASS: JohnsonControls-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./ahu-01/config:/app/config:ro
+    - ahu-01-data:/app/data
+    - ahu-01-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: 00:10:8D:88:00:01
+  fcu-01:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-fcu-01
+    hostname: TRANE-FCU-01
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: *id001
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: TRANE-FCU-01
+      DHCP_VENDOR_CLASS: Trane-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./fcu-01/config:/app/config:ro
+    - fcu-01-data:/app/data
+    - fcu-01-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: FC:71:FA:88:00:02
+  fcu-02:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-fcu-02
+    hostname: SIEMENS-FCU-02
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: *id001
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: SIEMENS-FCU-02
+      DHCP_VENDOR_CLASS: Siemens-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./fcu-02/config:/app/config:ro
+    - fcu-02-data:/app/data
+    - fcu-02-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: 00:A0:03:88:00:03
+  tstat-01:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-tstat-01
+    hostname: HONEYWELL-TSTAT-01
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: *id001
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: HONEYWELL-TSTAT-01
+      DHCP_VENDOR_CLASS: Honeywell-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./tstat-01/config:/app/config:ro
+    - tstat-01-data:/app/data
+    - tstat-01-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: 00:22:6A:88:00:04
+  zc-01:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-zc-01
+    hostname: DELTA-ZC-01
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: *id001
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: DELTA-ZC-01
+      DHCP_VENDOR_CLASS: DeltaControls-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./zc-01/config:/app/config:ro
+    - zc-01-data:/app/data
+    - zc-01-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: 00:40:AE:88:00:05
+  oat-01:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-oat-01
+    hostname: SCHNEIDER-OAT-01
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: *id001
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: SCHNEIDER-OAT-01
+      DHCP_VENDOR_CLASS: SchneiderElectric-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./oat-01/config:/app/config:ro
+    - oat-01-data:/app/data
+    - oat-01-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: 00:11:00:88:00:06
+  co2-01:
+    image: bacnet-simulator:dhcp
+    container_name: bacnet-co2-01
+    hostname: ALC-CO2-01
+    restart: unless-stopped
+    stop_grace_period: 30s
+    init: true
+    user: 0:0
+    cap_add:
+    - NET_ADMIN
+    - NET_RAW
+    - NET_BIND_SERVICE
+    entrypoint:
+    - /usr/local/bin/dhcp-entrypoint.sh
+    command: *id001
+    environment:
+      DHCP_INTERFACE: eth0
+      DHCP_TIMEOUT: '120'
+      DHCP_HOSTNAME: ALC-CO2-01
+      DHCP_VENDOR_CLASS: AutomatedLogic-BACnet
+      BACNET_LAB_HTTP_HOST: 0.0.0.0
+      BACNET_LAB_HTTP_PORT: '8080'
+      BACNET_LAB_BACNET_PORT_START: '47808'
+      BACNET_LAB_DB_PATH: /app/data/bacnet_lab.db
+      BACNET_LAB_LOG_LEVEL: INFO
+    volumes:
+    - ./co2-01/config:/app/config:ro
+    - co2-01-data:/app/data
+    - co2-01-dhcp:/var/lib/dhcp
+    networks:
+      bacnet-lan:
+        mac_address: 00:E0:C9:88:00:07
+networks:
+  bacnet-lan:
+    external: true
+volumes:
+  ahu-01-data: {}
+  ahu-01-dhcp: {}
+  fcu-01-data: {}
+  fcu-01-dhcp: {}
+  fcu-02-data: {}
+  fcu-02-dhcp: {}
+  tstat-01-data: {}
+  tstat-01-dhcp: {}
+  zc-01-data: {}
+  zc-01-dhcp: {}
+  oat-01-data: {}
+  oat-01-dhcp: {}
+  co2-01-data: {}
+  co2-01-dhcp: {}

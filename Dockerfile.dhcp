@@ -1,0 +1,24 @@
+
+FROM bacnet-simulator:lab
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        isc-dhcp-client \
+        iproute2 \
+        iputils-ping \
+        procps \
+        ca-certificates && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY dhcp-entrypoint.sh /usr/local/bin/dhcp-entrypoint.sh
+COPY update-bacnet-ip.py /usr/local/bin/update-bacnet-ip.py
+
+RUN chmod 755 \
+    /usr/local/bin/dhcp-entrypoint.sh \
+    /usr/local/bin/update-bacnet-ip.py
+
+ENV DHCP_INTERFACE=eth0
+ENV DHCP_TIMEOUT=120
+ENV PYTHONUNBUFFERED=1
