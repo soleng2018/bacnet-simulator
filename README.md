@@ -114,4 +114,12 @@ uv build
 
 **Scope:** laboratory simulator; no BTL certification, native BACnet alarm notifications, routing/BBMD or BACnet/SC. Validate LAN behaviour with your target BMS. [Detailed limits →](docs/bacnet-profile.md#scope-and-verification)
 
+## Credits
+
+BACnet Simulator was created by **[Quentin Nippert](https://github.com/quentinnippert)**. The simulator, its REST API, dashboard and original documentation come from the original project: [quentinnippert/bacnet-simulator](https://github.com/quentinnippert/bacnet-simulator).
+
+This repository adds the [macvlan and DHCP lab](hvac-lab/README.md), which runs each device in its own container.
+
+The original work is copyright © 2026 Quentin Nippert and used under the [MIT License](LICENSE).
+
 [MIT License](LICENSE)
